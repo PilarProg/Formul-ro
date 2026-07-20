@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Formulário</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f9;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container { width: 100%; max-width: 640px; }
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .header-card { border-top: 10px solid #673ab7; }
+    h1 { margin: 0 0 10px 0; }
+    label { display: block; font-weight: bold; margin-bottom: 10px; }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    button {
+      background-color: #673ab7;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background-color: #512da8; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card header-card">
+      <h1>Formulário de Envio</h1>
+      <p>Preencha os dados abaixo.</p>
+    </div>
+
+    <form id="meuForm">
+      <div class="card">
+        <label for="nome">Seu Nome:</label>
+        <input type="text" id="nome" required placeholder="Digite seu nome...">
+      </div>
+
+      <div class="card">
+        <label for="resposta">Sua Resposta:</label>
+        <textarea id="resposta" rows="4" required placeholder="Digite sua resposta..."></textarea>
+      </div>
+
+      <button type="submit">Enviar Resposta</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('meuForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value;
+      const resposta = document.getElementById('resposta').value;
+
+      // Pega as respostas salvas ou cria uma lista nova
+      const respostasExistentes = JSON.parse(localStorage.getItem('respostasSite') || '[]');
+
+      // Adiciona a nova resposta
+      respostasExistentes.push({ nome: nome, resposta: resposta });
+
+      // Salva de volta
+      localStorage.setItem('respostasSite', JSON.stringify(respostasExistentes));
+
+      alert('Formulário enviado com sucesso!');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
